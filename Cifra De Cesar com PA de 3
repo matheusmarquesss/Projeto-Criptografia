@@ -1,0 +1,73 @@
+#include <stdio.h>
+
+#include <ctype.h>
+
+
+
+void cifraDeCesar(char *texto, int shift) {
+
+  for (int i = 0; texto[i] != '\0'; i++) {
+
+    char c = texto[i];
+
+
+
+    if (isalpha(c)) { // só desloca letras
+
+      char base = islower(c) ? 'a' : 'A';
+
+      c = (c - base + shift) % 26 + base;
+
+    }
+
+
+
+    texto[i] = c;
+
+  }
+
+}
+
+
+
+int main() {
+
+  char texto[200];
+
+  int shift;
+
+
+
+  printf("Digite o texto para criptografar: ");
+
+  fgets(texto, sizeof(texto), stdin);
+
+
+
+  printf("Digite o valor do shift (deslocamento): ");
+
+  scanf("%d", &shift);
+
+
+
+  // Verifica se o shift é maior que 26
+
+  if (shift > 25) {
+
+    printf("\nValor inválido! O shift não pode ser maior que 25.\n");
+
+    printf("O texto não será criptografado.\n");
+
+  } else {
+
+    cifraDeCesar(texto, shift);
+
+    printf("\nTexto criptografado (Cifra de César, shift %d): %s\n", shift, texto);
+
+  }
+
+
+
+  return 0;
+
+}
